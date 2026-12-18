@@ -1,7 +1,9 @@
 import {
   REMOVE_TOKEN_FROM_FAVORITES,
-  ADD_TOKEN_TO_FAVORITES
+  ADD_TOKEN_TO_FAVORITES,
+  SET_LANGUAGE
 } from "./constants";
+import { LanguageCode } from "../../_locales";
 
 const addTokenToFavorites = (tokenId: string) => ({
   type: ADD_TOKEN_TO_FAVORITES,
@@ -13,4 +15,9 @@ const removeTokenFromFavorites = (tokenId: string) => ({
   payload: tokenId
 });
 
-export { addTokenToFavorites, removeTokenFromFavorites };
+const setLanguage = (language: LanguageCode) => ({
+  type: SET_LANGUAGE,
+  payload: language
+});
+
+export { addTokenToFavorites, removeTokenFromFavorites, setLanguage };

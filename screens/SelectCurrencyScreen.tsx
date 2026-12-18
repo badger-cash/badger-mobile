@@ -23,6 +23,7 @@ import {
 } from "../utils/currency-utils";
 
 import { T, Spacer } from "../atoms";
+import useTranslation from "../hooks/useTranslation";
 
 const ScreenWrapper = styled(View)`
   height: 100%;
@@ -88,6 +89,7 @@ const SelectCurrencyScreen = ({
   currencyActive,
   setFiatCurrency
 }: Props) => {
+  const { t } = useTranslation("SelectCurrencyScreen");
   const updateFiatCurrency = (code: CurrencyCode) => {
     setFiatCurrency(code);
   };
@@ -97,7 +99,7 @@ const SelectCurrencyScreen = ({
       <ScreenWrapper>
         <ActiveSection>
           <Spacer />
-          <T center>Active Currency:</T>
+          <T center>{t("activeCurrency")}:</T>
           <Spacer tiny />
           <T center weight="bold">
             {`${currencySymbolMap[currencyActive]} ${currencyActive} - ${currencyNameMap[currencyActive]} `}

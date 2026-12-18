@@ -38,6 +38,7 @@ import {
 } from "../utils/transaction-utils";
 
 import { T, H2, Spacer, Button } from "../atoms";
+import useTranslation from "../hooks/useTranslation";
 
 const ScreenWrapper = styled(View)`
   position: relative;
@@ -125,6 +126,7 @@ const KeySweepScreen = ({
   ownKeypair,
   updateTokensMeta
 }: Props) => {
+  const { t } = useTranslation("KeySweepScreen");
   const [isCameraOpen, setCameraOpen] = useState(false);
   const [wif, setWif] = useState<string | null>(null);
 
@@ -172,38 +174,41 @@ const KeySweepScreen = ({
     return qrData ? qrData : "";
   }, []);
 
-  const handleQRData = useCallback(async (qrData: string | null) => {
-    setWif(null);
-    setPaperBalances({});
+  const handleQRData = useCallback(
+    async (qrData: string | null) => {
+      setWif(null);
+      setPaperBalances({});
 
-    setUtxosByKey({});
+      setUtxosByKey({});
 
-    try {
-      const keypair = await getPaperKeypair(qrData);
+      try {
+        const keypair = await getPaperKeypair(qrData);
 
-      const utxosAll = await getPaperUtxos(keypair);
-      const balancesByKey = await getUtxosBalances(utxosAll);
-      const paperBalanceKeys = Object.keys(balancesByKey);
-      const keysWithoutBCH = paperBalanceKeys.filter(val => val !== "BCH");
+        const utxosAll = await getPaperUtxos(keypair);
+        const balancesByKey = await getUtxosBalances(utxosAll);
+        const paperBalanceKeys = Object.keys(balancesByKey);
+        const keysWithoutBCH = paperBalanceKeys.filter(val => val !== "BCH");
 
-      const tokenAmount = keysWithoutBCH.length;
-      setWif(qrData);
+        const tokenAmount = keysWithoutBCH.length;
+        setWif(qrData);
 
-      setPaperBalances(balancesByKey);
+        setPaperBalances(balancesByKey);
 
-      setUtxosByKey(utxosAll);
+        setUtxosByKey(utxosAll);
 
-      if (tokenAmount > 1) {
-        setSweepState("tokenSelect");
-      } else {
-        setTokenId(tokenAmount === 1 ? keysWithoutBCH[0] : null);
-        setSweepState("scanned");
+        if (tokenAmount > 1) {
+          setSweepState("tokenSelect");
+        } else {
+          setTokenId(tokenAmount === 1 ? keysWithoutBCH[0] : null);
+          setSweepState("scanned");
+        }
+      } catch (e) {
+        setSweepState("error");
+        setSweepError(e.message || t("errorScanningPaperWallet"));
       }
-    } catch (e) {
-      setSweepState("error");
-      setSweepError(e.message || "Error scanning paper wallet");
-    }
-  }, []);
+    },
+    [t]
+  );
   const confirmSweep = useCallback(async () => {
     try {
       setSweepState("pending");
@@ -220,9 +225,7 @@ const KeySweepScreen = ({
       setSweepState("success");
     } catch (e) {
       setSweepState("error");
-      setSweepError(
-        "Sweep failed, ensure your wallet or the paper wallet has BCH for the transaction fee"
-      );
+      setSweepError(t("errorSweepFailed"));
     }
   }, [
     wif,
@@ -234,7 +237,8 @@ const KeySweepScreen = ({
     setSweepState,
     setSweepError,
     ownKeypair,
-    ownUtxos
+    ownUtxos,
+    t
   ]);
   const handleScan = useCallback(
     e => {
@@ -260,7 +264,7 @@ const KeySweepScreen = ({
         {isCameraOpen && (
           <QROverlayScreen>
             <Spacer small />
-            <H2 center>Scan QR Code</H2>
+            <H2 center>{t("scanQrCode")}</H2>
             <Spacer small />
             {/* Uncomment below to easily test on emulators */}
             {/* <H2
@@ -293,7 +297,7 @@ const KeySweepScreen = ({
             <Button
               nature="cautionGhost"
               onPress={() => setCameraOpen(false)}
-              text="Cancel Scan"
+              text={t("cancelScan")}
             />
           </QROverlayScreen>
         )}
@@ -307,11 +311,15 @@ const KeySweepScreen = ({
         >
           <View>
             <Spacer />
-            <T weight="bold">Scan QR</T>
+            <T weight="bold">{t("scanQr")}</T>
             <Spacer tiny />
-            <Button text="Open QR Scanner" onPress={() => setCameraOpen(true)}>
+            <Button
+              text={t("openQrScanner")}
+              onPress={() => setCameraOpen(true)}
+            >
               <T center spacing="loose" type="inverse" weight="bold">
-                <Ionicons name="ios-qr-code-outline" size={18} /> Open Camera
+                <Ionicons name="ios-qr-code-outline" size={18} />{" "}
+                {t("openCamera")}
               </T>
             </Button>
             <Spacer />
@@ -325,30 +333,23 @@ const KeySweepScreen = ({
             {sweepState === "neutral" && (
               <>
                 <T size="small" center>
-                  To recover Bitcoin Cash (BCH) or SLP Tokens from a paper
-                  wallet, follow the steps below.
+                  {t("recoverIntro")}
                 </T>
                 <Spacer />
-                <T size="small">
-                  1. Scan the private QR code on the paper wallet.
-                </T>
+                <T size="small">{t("step1")}</T>
                 <Spacer small />
-                <T size="small">2. Select a token if there are multiple.</T>
+                <T size="small">{t("step2")}</T>
                 <Spacer small />
-                <T size="small">3. Review details.</T>
+                <T size="small">{t("step3")}</T>
                 <Spacer small />
-                <T size="small">4. Sweep to your Badger Wallet.</T>
+                <T size="small">{t("step4")}</T>
                 <Spacer small />
-                <T size="small">
-                  5. Repeat until all BCH and tokens have been swept.
-                </T>
+                <T size="small">{t("step5")}</T>
               </>
             )}
             {sweepState === "tokenSelect" && (
               <>
-                <T>
-                  Multiple SLP tokens detected, select one to sweep first...
-                </T>
+                <T>{t("multipleSlpTokensDetected")}</T>
                 <Spacer small />
                 {Object.entries(paperBalances).map(item => {
                   if (item[0] === "BCH") return null;
@@ -387,10 +388,10 @@ const KeySweepScreen = ({
             )}
             {sweepState === "scanned" && (
               <>
-                <T weight="bold">Review Details</T>
+                <T weight="bold">{t("reviewDetails")}</T>
                 <Spacer small />
                 <T weight="bold" type="muted2">
-                  Wif
+                  {t("wif")}
                 </T>
                 <Spacer tiny />
                 <T monospace size="small">
@@ -398,12 +399,12 @@ const KeySweepScreen = ({
                 </T>
                 <Spacer />
                 <T weight="bold" type="muted2">
-                  Balance to Sweep
+                  {t("balanceToSweep")}
                 </T>
                 <Spacer tiny />
                 {paperBalances["BCH"] && (
                   <>
-                    <T>Bitcoin Cash</T>
+                    <T>{t("bitcoinCash")}</T>
                     <Spacer minimal />
                     <T weight="bold">{paperBalances["BCH"].toFormat()} BCH</T>
                     <Spacer small />
@@ -411,7 +412,7 @@ const KeySweepScreen = ({
                 )}
                 {tokenId && paperBalances[tokenId] && (
                   <>
-                    <T>SLP Token</T>
+                    <T>{t("slpToken")}</T>
                     <Spacer minimal />
                     <T weight="bold">
                       {paperBalances[tokenId].toFormat()} {symbolToken}
@@ -424,12 +425,9 @@ const KeySweepScreen = ({
 
                 {!hasBalance && (
                   <>
-                    <T>No balances found on this paper wallet</T>
+                    <T>{t("noBalancesFound")}</T>
                     <Spacer small />
-                    <T>
-                      If the funds appear on a block explorer, wait a few
-                      minutes and try again.
-                    </T>
+                    <T>{t("noBalancesWait")}</T>
                   </>
                 )}
               </>
@@ -448,7 +446,7 @@ const KeySweepScreen = ({
             {sweepState === "success" && (
               <>
                 <T type="primary" center weight="bold">
-                  Sweep Success!
+                  {t("sweepSuccess")}
                 </T>
                 <Spacer small />
                 <SuccessContainer>
@@ -456,7 +454,7 @@ const KeySweepScreen = ({
                     <>
                       <Spacer small />
                       <T type="primary" center weight="bold">
-                        Bitcoin Cash
+                        {t("bitcoinCash")}
                       </T>
                       <T type="primary" size="large" center weight="bold">
                         {paperBalances["BCH"].toFormat()} BCH
@@ -467,7 +465,7 @@ const KeySweepScreen = ({
                     <>
                       <Spacer small />
                       <T type="primary" center weight="bold">
-                        SLP Token
+                        {t("slpToken")}
                       </T>
                       <T type="primary" center size="large" weight="bold">
                         {paperBalances[tokenId].toFormat()} {symbolToken}
@@ -478,8 +476,7 @@ const KeySweepScreen = ({
                 </SuccessContainer>
                 <Spacer />
                 <T size="small" type="muted" center>
-                  Sweep again if this paper wallet had more than 1 type of SLP
-                  token.
+                  {t("sweepAgain")}
                 </T>
               </>
             )}
@@ -490,7 +487,7 @@ const KeySweepScreen = ({
                 </T>
                 <Spacer small />
                 <T type="accent" center>
-                  Please try again
+                  {t("pleaseTryAgain")}
                 </T>
               </ErrorContainer>
             )}
@@ -500,10 +497,10 @@ const KeySweepScreen = ({
             <View>
               <Spacer small />
               <T weight="bold" type="muted">
-                Sweep Funds
+                {t("sweepFunds")}
               </T>
               <Spacer tiny />
-              <Button text="Confirm Sweep" onPress={confirmSweep} />
+              <Button text={t("confirmSweep")} onPress={confirmSweep} />
               <Spacer />
             </View>
           )}

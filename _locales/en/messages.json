@@ -1,0 +1,227 @@
+{
+  "pages": {
+    "AuthLoadingScreen": {
+      "herdingBadgers": "Herding Badgers",
+      "parseErrorInvalidAddress": "Invalid address detected",
+      "parseErrorMultipleCoins": "Badger Wallet currently only supports sending one coin at a time. The URI is requesting multiple coins."
+    },
+    "Bip70ConfirmScreen": {
+      "addAmount": "Add Amount",
+      "cancel": "Cancel",
+      "cancelPayment": "Cancel payment",
+      "errorSendingPayment": "Error while sending payment.",
+      "invalidPaymentRequest": "This payment request is invalid, expired or already paid, please check with the merchant and try again.",
+      "loadingTransactionDetails": "Loading Transaction Details...",
+      "memo": "Memo",
+      "paymentAmount": "Payment Amount",
+      "paymentUrl": "Payment URL",
+      "sendingPayment": "Sending Payment",
+      "toSend": "To Send"
+    },
+    "Bip70SuccessScreen": {
+      "finish": "Finish",
+      "paymentSentToMerchant": "Payment sent to merchant",
+      "success": "Success!",
+      "transactionId": "Transaction ID"
+    },
+    "ContactUsScreen": {
+      "badgerWalletGroup": "Badger Wallet Group",
+      "email": "Email",
+      "enjoyingWallet": "We hope you are enjoying Badger Wallet",
+      "getInTouch": "If you wish to give feedback, ask a question, or contact us for another reason, get in touch with the team through electronic mail or Telegram",
+      "telegram": "Telegram"
+    },
+    "CreateWalletScreen": {
+      "loadingWallet": "Loading Wallet..."
+    },
+    "FAQScreen": {
+      "faq1Body": "Badger Wallet is a Bitcoin Cash (BCH) and SLP token wallet, designed to prioritize simplicity for everyday use.",
+      "faq1Title": "What is Badger Wallet?",
+      "faq2Body": "Bitcoin Cash (BCH) and thousands of SLP tokens.",
+      "faq2Title": "Which cryptocurrencies does Badger wallet support?",
+      "faq3Body": "Bitcoin Cash (BCH) is a peer-to-peer electronic cash system for the world. BCH enables permissionless spending for micro transactions, everyday spending, large business deals, and everything in between.",
+      "faq3Title": "What is Bitcoin Cash (BCH)?",
+      "faq4Body": "SLP is a token system built upon the Bitcoin Cash network. SLP tokens allow anyone - or business - to create, send, and receive their own tokens for whatever they want.",
+      "faq4Body2": "SLP tokens enable hundreds of new use-cases on the BCH network. From voting systems, reward / loyalty points, ticketing systems, event payouts, and many many more.",
+      "faq4Title": "What are Simple Ledger Protocol (SLP) tokens?",
+      "faq5Body": "Receiving tokens is free, but sending tokens requires a bit of Bitcoin Cash (BCH) to pay the transaction fee - typically ~0.00000400 BCH.",
+      "faq5Body2": "Be sure to add a little bit of BCH to your wallet and try again.",
+      "faq5Title": "Why can't I send tokens?",
+      "faq6Body": "Badger uses a single address for all transactions. This means transactions to and from Badger can be linked together with analysis relatively easily.",
+      "faq6Body2": "We will make updates focused on privacy in the future.",
+      "faq6Title": "How private is Badger?",
+      "faq7Body": "No. You probably shouldn't store a lot of money on any mobile wallet.",
+      "faq7Body2": "Treat Badger similar to your regular wallet. Keep some BCH and tokens in it for spending, but store the rest of your crypto in a secure hardware wallet.",
+      "faq7Title": "Should I store a lot of money in Badger?"
+    },
+    "HomeScreen": {
+      "backupSeedNotice": "Please backup your Seed Phrase",
+      "badger": "Badger",
+      "bchAndSlpWallet": "BCH and SLP wallet",
+      "bitcoinCash": "Bitcoin Cash",
+      "bitcoinCashWallet": "Bitcoin Cash Wallet",
+      "initialSetup": "Initial Setup...",
+      "noTokensFound": "No SLP tokens in the vault yet",
+      "slpTokens": "SLP Tokens",
+      "slpTokensFavorites": "SLP Tokens - Favorites"
+    },
+    "KeySweepScreen": {
+      "balanceToSweep": "Balance to Sweep",
+      "bitcoinCash": "Bitcoin Cash",
+      "cancelScan": "Cancel Scan",
+      "confirmSweep": "Confirm Sweep",
+      "errorScanningPaperWallet": "Error scanning paper wallet",
+      "errorSweepFailed": "Sweep failed, ensure your wallet or the paper wallet has BCH for the transaction fee",
+      "multipleSlpTokensDetected": "Multiple SLP tokens detected, select one to sweep first...",
+      "noBalancesFound": "No balances found on this paper wallet",
+      "noBalancesWait": "If the funds appear on a block explorer, wait a few minutes and try again.",
+      "openCamera": "Open Camera",
+      "openQrScanner": "Open QR Scanner",
+      "pleaseTryAgain": "Please try again",
+      "recoverIntro": "To recover Bitcoin Cash (BCH) or SLP Tokens from a paper wallet, follow the steps below.",
+      "reviewDetails": "Review Details",
+      "scanQr": "Scan QR",
+      "scanQrCode": "Scan QR Code",
+      "slpToken": "SLP Token",
+      "step1": "1. Scan the private QR code on the paper wallet.",
+      "step2": "2. Select a token if there are multiple.",
+      "step3": "3. Review details.",
+      "step4": "4. Sweep to your Badger Wallet.",
+      "step5": "5. Repeat until all BCH and tokens have been swept.",
+      "sweepAgain": "Sweep again if this paper wallet had more than 1 type of SLP token.",
+      "sweepFunds": "Sweep Funds",
+      "sweepSuccess": "Sweep Success!",
+      "wif": "Wif"
+    },
+    "LogoutScreen": {
+      "aboutToLogout": "You are about to logout of your wallet. You will need to use this wallets seed phrase to access the held funds again.",
+      "cancel": "Cancel",
+      "ifSeedLost": "If the seed phrase is lost, we are unable to recover the wallet for you.",
+      "makeSureBackup": "Make sure you have the seed phrase backed up in a secure location before logging out.",
+      "swipeAction": "To Logout",
+      "swipeHalfway": "Keep going",
+      "swipeRelease": "Release to logout"
+    },
+    "MainTabNavigator": {
+      "confirmAndSend": "Confirm & Send",
+      "contactUs": "Contact Us",
+      "faq": "F.A.Q.",
+      "logout": "Logout?",
+      "menu": "Menu",
+      "paymentRequest": "Payment Request",
+      "receive": "Receive",
+      "request": "Request",
+      "selectCurrency": "Select Currency",
+      "selectLanguage": "Select Language",
+      "setupTransaction": "Setup Transaction",
+      "sweep": "Sweep",
+      "tabHome": "Home",
+      "tabMenu": "Menu",
+      "tabReceive": "Receive",
+      "viewSeed": "View Seed"
+    },
+    "MenuScreen": {
+      "contactUs": "Contact Us",
+      "currency": "Currency",
+      "faq": "Frequently Asked Questions - FAQ",
+      "language": "Language",
+      "logout": "Logout",
+      "paperWalletSweep": "Paper Wallet Sweep",
+      "privacyPolicy": "Privacy Policy",
+      "termsOfUse": "Terms of Use",
+      "viewSeedPhrase": "View Seed Phrase"
+    },
+    "ReceiveScreen": {
+      "bch": "BCH",
+      "bitcoinCash": "Bitcoin Cash (BCH)",
+      "copiedBchAddress": "Copied BCH Address",
+      "copiedSlpAddress": "Copied SLP Address",
+      "scanPublicKey": "Scan a public key below to receive funds. Tap on a QR code to copy the address.",
+      "simpleToken": "Simple Token (SLP)",
+      "slp": "SLP",
+      "tapToShow": "Tap to show"
+    },
+    "RequestScreen": {
+      "amount": "Amount",
+      "amountRequired": "Amount Required",
+      "copiedToClipboard": "Copied to clipboard",
+      "requesting": "Requesting"
+    },
+    "RestoreWalletScreen": {
+      "cancel": "Cancel",
+      "enterMnemonic": "Enter your 12 word seed phrase or mnemonic to restore and access an existing wallet",
+      "errorEmptyMnemonic": "Seed Phrase / Mnemonic cannot be empty",
+      "errorInvalidMnemonic": "Invalid mnemonic, check the recovery phrase and try again",
+      "mnemonicPlaceholder": "Enter Backup Phrase / Mnemonic",
+      "restoreWallet": "Restore Wallet"
+    },
+    "SelectCurrencyScreen": {
+      "activeCurrency": "Active Currency"
+    },
+    "SelectLanguagesScreen": {
+      "activeLanguage": "Active Language"
+    },
+    "SendConfirmScreen": {
+      "bytes": "bytes",
+      "cancelTransaction": "Cancel Transaction",
+      "feeRate": "Fee Rate",
+      "perEach": "per each",
+      "sending": "Sending",
+      "toAddress": "To Address",
+      "toSend": "To Send",
+      "usePostOffice": "Use Post Office?"
+    },
+    "SendSetupScreen": {
+      "amount": "Amount",
+      "balance": "Balance",
+      "cancel": "Cancel",
+      "cancelScan": "Cancel Scan",
+      "errorAmountRequired": "Amount required",
+      "errorInsufficientFunds": "Cannot send more funds than are available",
+      "errorInvalidAddress": "Invalid address, double check and try again.",
+      "errorMultipleCoins": "Badger Wallet currently only supports sending one coin or token at a time. The URI is requesting multiple coins.",
+      "errorOnlyBchAddress": "Can only send Bitcoin Cash (BCH) to cash addresses, the to address should begin with 'bitcoincash:'",
+      "errorOnlySlpAddress": "Can only send SLP tokens to Simpleledger addresses. The to address should begin with 'simpleledger:'",
+      "errorWrongCoin": "Sending different coin or token than selected, go to the target coin screen and try again",
+      "nextStep": "Next Step",
+      "paste": "Paste",
+      "scanQr": "Scan QR",
+      "scanQrCode": "Scan QR Code",
+      "sendMax": "Send Max",
+      "sendTo": "Send To"
+    },
+    "SendSuccessScreen": {
+      "finish": "Finish",
+      "sent": "Sent",
+      "success": "Success!",
+      "to": "To"
+    },
+    "SwipeButton": {
+      "slide": "Slide"
+    },
+    "ViewSeedScreen": {
+      "intro": "This seed phrase is the key to the funds in this wallet.",
+      "losingWarning": "Losing this phrase is losing access to this wallet. If lost we will be unable to help you recover your Seed Phrase or wallet.",
+      "privateAreaPrompt": "I am in a private area and wish to see my seed phrase",
+      "revealSeedPhrase": "Reveal Seed Phrase",
+      "writeDownWarning": "Write the 12-word seed phrase down in order, keep it safe, and do not share it with anyone you do not trust with access to your wallet."
+    },
+    "WalletDetailScreen": {
+      "balance": "Balance",
+      "fullHistory": "Full History",
+      "mayTakeFewMinutes": "This may take a few minutes.",
+      "request": "Request",
+      "send": "Send",
+      "tokenIdCopied": "Token ID copied to clipboard",
+      "transactionHistory": "Transaction History (max 30)",
+      "transactionHistoryUpdating": "Transaction history updating..."
+    },
+    "WelcomeScreen": {
+      "description": "Bitcoin Cash (BCH) and Simple Token (SLP) wallet",
+      "newWallet": "New Wallet",
+      "restoreWallet": "Restore Wallet",
+      "walletName": "Badger Wallet",
+      "welcomeMessage": "Your gateway to the world of Bitcoin Cash (BCH)"
+    }
+  }
+}

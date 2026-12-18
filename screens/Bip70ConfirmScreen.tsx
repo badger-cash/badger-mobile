@@ -53,6 +53,7 @@ import {
 } from "../utils/bip70-utils";
 
 import { FullState } from "../data/store";
+import useTranslation from "../hooks/useTranslation";
 
 const ScreenWrapper = styled(SafeAreaView)`
   height: 100%;
@@ -169,6 +170,8 @@ const Bip70ConfirmScreen = ({
   updateUtxos,
   updateTokensMeta
 }: Props) => {
+  const { t } = useTranslation("Bip70ConfirmScreen");
+
   // Props / state variables
   const { paymentURL } = route.params;
 
@@ -479,7 +482,9 @@ const Bip70ConfirmScreen = ({
           <Spacer small />
           <Button
             onPress={() => addOutput(addOutputAmount)}
-            text={parseFloat(addOutputAmount) > 0 ? "Add Amount" : "Cancel"}
+            text={
+              parseFloat(addOutputAmount) > 0 ? t("addAmount") : t("cancel")
+            }
           />
         </View>
       </Overlay>
@@ -507,7 +512,7 @@ const Bip70ConfirmScreen = ({
             <T center monospace size="large">{`${minutes}:${seconds}`}</T>
             <Spacer />
             <T center size="small" type="muted">
-              Payment Amount
+              {t("paymentAmount")}
             </T>
             <Spacer tiny />
             <T center monospace size="large" weight="bold">
@@ -528,12 +533,12 @@ const Bip70ConfirmScreen = ({
 
             <Spacer small />
             <T center size="small" type="muted">
-              Payment URL
+              {t("paymentUrl")}
             </T>
             <T center>{paymentDetails.paymentUrl}</T>
             <Spacer small />
             <T center size="small" type="muted">
-              Memo
+              {t("memo")}
             </T>
             <T center>{paymentDetails.memo}</T>
             <Spacer fill />
@@ -541,12 +546,12 @@ const Bip70ConfirmScreen = ({
             <ButtonsContainer>
               <SwipeButton
                 swipeFn={() => sendPayment()}
-                labelAction="To Send"
+                labelAction={t("toSend")}
               />
               <Spacer small />
               <Button
                 nature="cautionGhost"
-                text="Cancel payment"
+                text={t("cancelPayment")}
                 onPress={() => navigation.goBack()}
               />
             </ButtonsContainer>
@@ -558,7 +563,7 @@ const Bip70ConfirmScreen = ({
               <ActivityIndicator size="large" color="green" />
               <Spacer small />
               <T center type="muted" monospace>
-                Loading Transaction Details...
+                {t("loadingTransactionDetails")}
               </T>
             </View>
           </FullView>
@@ -569,7 +574,7 @@ const Bip70ConfirmScreen = ({
               <ActivityIndicator size="large" color="green" />
               <Spacer small />
               <T center type="muted" monospace>
-                Sending Payment
+                {t("sendingPayment")}
               </T>
             </View>
           </FullView>
@@ -578,8 +583,7 @@ const Bip70ConfirmScreen = ({
           <FullView>
             <View>
               <T type="accent" center>
-                This payment request is invalid, expired or already paid, please
-                check with the merchant and try again.
+                {t("invalidPaymentRequest")}
               </T>
             </View>
           </FullView>
@@ -588,7 +592,7 @@ const Bip70ConfirmScreen = ({
           <FullView>
             <View>
               <T type="danger" center>
-                Error while sending payment.
+                {t("errorSendingPayment")}
               </T>
               <Spacer small />
               <T type="danger" center>

@@ -1,4 +1,8 @@
-import { addTokenToFavorites, removeTokenFromFavorites } from "./actions";
+import {
+  addTokenToFavorites,
+  removeTokenFromFavorites,
+  setLanguage
+} from "./actions";
 import * as actionTypes from "./constants";
 
 describe("settings::actions", () => {
@@ -18,5 +22,13 @@ describe("settings::actions", () => {
       payload: tokenId
     };
     expect(removeTokenFromFavorites(tokenId)).toEqual(expectedAction);
+  });
+
+  it("creates an action for setting language", () => {
+    const expectedAction = {
+      type: actionTypes.SET_LANGUAGE,
+      payload: "ar"
+    };
+    expect(setLanguage("ar")).toEqual(expectedAction);
   });
 });

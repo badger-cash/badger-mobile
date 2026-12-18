@@ -1,6 +1,7 @@
 import {
   ADD_TOKEN_TO_FAVORITES,
-  REMOVE_TOKEN_FROM_FAVORITES
+  REMOVE_TOKEN_FROM_FAVORITES,
+  SET_LANGUAGE
 } from "./constants";
 
 describe("settings::constants", () => {
@@ -10,5 +11,9 @@ describe("settings::constants", () => {
 
   it("REMOVE_TOKEN_FROM_FAVORITES defined", () => {
     expect(REMOVE_TOKEN_FROM_FAVORITES).toBeDefined();
+  });
+
+  it("SET_LANGUAGE defined", () => {
+    expect(SET_LANGUAGE).toBeDefined();
   });
 });

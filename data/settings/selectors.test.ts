@@ -1,5 +1,10 @@
-import { settingsSelector, tokenFavoritesSelector } from "./selectors";
+import {
+  settingsSelector,
+  tokenFavoritesSelector,
+  languageSelector
+} from "./selectors";
 import { FullState } from "../store";
+import { DEFAULT_LANGUAGE } from "../../_locales";
 
 describe("settings::selectors", () => {
   it("selector for setting slice", () => {
@@ -14,5 +19,17 @@ describe("settings::selectors", () => {
     const state = ({ settings: { tokenFavorites } } as unknown) as FullState;
 
     expect(tokenFavoritesSelector(state)).toEqual(tokenFavorites);
+  });
+
+  it("selector for language returns selected language", () => {
+    const state = ({ settings: { language: "ar" } } as unknown) as FullState;
+
+    expect(languageSelector(state)).toEqual("ar");
+  });
+
+  it("selector for language falls back when unset or unsupported", () => {
+    const state = ({ settings: {} } as unknown) as FullState;
+
+    expect(languageSelector(state)).toEqual(DEFAULT_LANGUAGE);
   });
 });

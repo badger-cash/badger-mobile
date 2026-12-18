@@ -8,6 +8,7 @@ import _ from "lodash";
 import { Button, T, Spacer, SwipeButton } from "../atoms";
 import { logoutAccount } from "../data/accounts/actions";
 import { FullState } from "../data/store";
+import useTranslation from "../hooks/useTranslation";
 
 const ButtonContainer = styled(View)``;
 const Screen = styled(SafeAreaView)`
@@ -31,6 +32,8 @@ type PropsFromRedux = ConnectedProps<typeof connector>;
 type Props = PropsFromParent & PropsFromRedux;
 
 const LogoutScreen = ({ navigation, logoutAccount }: Props) => {
+  const { t } = useTranslation("LogoutScreen");
+
   return (
     <Screen>
       <ScrollView
@@ -39,20 +42,11 @@ const LogoutScreen = ({ navigation, logoutAccount }: Props) => {
         }}
       >
         <Spacer />
-        <T center>
-          You are about to logout of your wallet. You will need to use this
-          wallets seed phrase to access the held funds again.
-        </T>
+        <T center>{t("aboutToLogout")}</T>
         <Spacer />
-        <T center>
-          Make sure you have the seed phrase backed up in a secure location
-          before logging out.
-        </T>
+        <T center>{t("makeSureBackup")}</T>
         <Spacer />
-        <T center>
-          If the seed phrase is lost, we are unable to recover the wallet for
-          you.
-        </T>
+        <T center>{t("ifSeedLost")}</T>
         <Spacer small />
 
         <Spacer fill />
@@ -60,7 +54,7 @@ const LogoutScreen = ({ navigation, logoutAccount }: Props) => {
         <ButtonContainer>
           <Button
             nature="cautionGhost"
-            text="Cancel"
+            text={t("cancel")}
             onPress={() => navigation.goBack()}
           />
           <Spacer />
@@ -70,9 +64,9 @@ const LogoutScreen = ({ navigation, logoutAccount }: Props) => {
 
               _.delay(() => navigation.navigate("AuthLoadingCheck"), 25);
             }}
-            labelAction="To Logout"
-            labelRelease="Release to logout"
-            labelHalfway="Keep going"
+            labelAction={t("swipeAction")}
+            labelRelease={t("swipeRelease")}
+            labelHalfway={t("swipeHalfway")}
           />
         </ButtonContainer>
         <Spacer />

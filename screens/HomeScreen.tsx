@@ -40,6 +40,7 @@ import {
   formatFiatAmount,
   computeFiatAmount
 } from "../utils/balance-utils";
+import useTranslation from "../hooks/useTranslation";
 
 const SECOND = 1000;
 
@@ -59,13 +60,17 @@ const NoTokensRow = styled(View)`
   padding: 10px 16px;
 `;
 
-const NoTokensFound = () => (
-  <NoTokensRow>
-    <T size="small" type="muted2">
-      No SLP tokens in the vault yet
-    </T>
-  </NoTokensRow>
-);
+const NoTokensFound = () => {
+  const { t } = useTranslation("HomeScreen");
+
+  return (
+    <NoTokensRow>
+      <T size="small" type="muted2">
+        {t("noTokensFound")}
+      </T>
+    </NoTokensRow>
+  );
+};
 
 const InitialLoadCover = styled(View)`
   position: absolute;
@@ -145,6 +150,8 @@ const HomeScreen = ({
   updateUtxos,
   tokenFavorites
 }: Props) => {
+  const { t } = useTranslation("HomeScreen");
+
   useEffect(() => {
     // Update UTXOs on an interval
     if (!address) return;
@@ -244,29 +251,29 @@ const HomeScreen = ({
 
     return filteredTokens.length
       ? {
-          title: "SLP Tokens - Favorites",
+          title: t("slpTokensFavorites"),
           data: filteredTokens
         }
       : null;
-  }, [tokenData, tokenFavorites]);
+  }, [tokenData, tokenFavorites, t]);
 
   const tokensSection: WalletSection = useMemo(() => {
     const favoriteTokens = tokenData.filter(data =>
       tokenFavorites ? !tokenFavorites.includes(data.tokenId) : true
     );
     return {
-      title: "SLP Tokens",
+      title: t("slpTokens"),
       data: favoriteTokens
     };
-  }, [tokenData, tokenFavorites]);
+  }, [tokenData, tokenFavorites, t]);
 
   const walletSections: WalletSection[] = useMemo(() => {
     const sectionBCH: WalletSection = {
-      title: "Bitcoin Cash Wallet",
+      title: t("bitcoinCashWallet"),
       data: [
         {
           symbol: "BCH",
-          name: "Bitcoin Cash",
+          name: t("bitcoinCash"),
           amount: formatAmount(balances.satoshisAvailable, 8),
           valueDisplay: BCHFiatDisplay
         }
@@ -280,7 +287,8 @@ const HomeScreen = ({
     BCHFiatDisplay,
     balances.satoshisAvailable,
     favoriteTokensSection,
-    tokensSection
+    tokensSection,
+    t
   ]);
 
   return (
@@ -299,7 +307,7 @@ const HomeScreen = ({
                     onPress={() => navigation.navigate("ViewSeedPhrase")}
                   >
                     <T center size="small" type="accent">
-                      Please backup your Seed Phrase
+                      {t("backupSeedNotice")}
                     </T>
                   </BackupNotice>
                   <Spacer small />
@@ -308,11 +316,11 @@ const HomeScreen = ({
                 <Spacer large />
               )}
               <H1 center spacing="loose" weight="bold">
-                Badger
+                {t("badger")}
               </H1>
               <Spacer tiny />
               <T center type="muted2">
-                BCH and SLP wallet
+                {t("bchAndSlpWallet")}
               </T>
               <Spacer />
             </>
@@ -350,7 +358,7 @@ const HomeScreen = ({
                   <InitialLoadCover>
                     <ActivityIndicator size="large" color="green" />
                     <Spacer small />
-                    <T>Initial Setup...</T>
+                    <T>{t("initialSetup")}</T>
                   </InitialLoadCover>
                 )}
                 <Spacer small />

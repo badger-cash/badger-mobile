@@ -45,6 +45,7 @@ import { getType } from "../utils/schemeParser-utils";
 
 import { isCashAddress, isSlpAddress } from "bchaddrjs-slp";
 import { FullState } from "../data/store";
+import useTranslation from "../hooks/useTranslation";
 
 type PropsFromParent = NavigationScreenProps & {
   route: {
@@ -208,6 +209,7 @@ const SendSetupScreen = ({
   fiatCurrency,
   updateTokensMeta
 }: Props) => {
+  const { t } = useTranslation("SendSetupScreen");
   const [qrOpen, setQrOpen] = useState(false);
 
   const [toAddress, setToAddress] = useState("");
@@ -370,31 +372,27 @@ const SendSetupScreen = ({
     try {
       addressFormat = getType(toAddress);
     } catch (e) {
-      setErrors(["Invalid address, double check and try again."]);
+      setErrors([t("errorInvalidAddress")]);
       return;
     }
 
     let hasErrors = false;
 
     if (tokenId && !["slpaddr"].includes(addressFormat)) {
-      setErrors([
-        "Can only send SLP tokens to Simpleledger addresses.  The to address should begin with 'simpleledger:'"
-      ]);
+      setErrors([t("errorOnlySlpAddress")]);
       hasErrors = true;
     } else if (!tokenId && !["cashaddr"].includes(addressFormat)) {
-      setErrors([
-        "Can only send Bitcoin Cash (BCH) to cash addresses, the to address should begin with 'bitcoincash:'"
-      ]);
+      setErrors([t("errorOnlyBchAddress")]);
       hasErrors = true;
     }
 
     if (!availableFunds || new BigNumber(sendAmountCrypto).gt(availableFunds)) {
-      setErrors(["Cannot send more funds than are available"]);
+      setErrors([t("errorInsufficientFunds")]);
       hasErrors = true;
     }
 
     if (!sendAmount || !sendAmountCrypto) {
-      setErrors(["Amount required"]);
+      setErrors([t("errorAmountRequired")]);
       hasErrors = true;
     }
 
@@ -411,7 +409,8 @@ const SendSetupScreen = ({
     sendAmount,
     sendAmountCrypto,
     toAddress,
-    tokenId
+    tokenId,
+    t
   ]);
 
   // Parse out address and any other relevant data
@@ -470,8 +469,7 @@ const SendSetupScreen = ({
       }
 
       if (amounts.length > 1) {
-        parseError =
-          "Badger Wallet currently only supports sending one coin or token at a time.  The URI is requesting multiple coins.";
+        parseError = t("errorMultipleCoins");
       } else if (amounts.length === 1) {
         const target = amounts[0];
         uriTokenId = target.tokenId;
@@ -489,7 +487,7 @@ const SendSetupScreen = ({
         tokenId: uriTokenId
       };
     },
-    [navigation]
+    [navigation, t]
   );
   const handleAddressData = useCallback(
     (parsedData: AddressData) => {
@@ -497,9 +495,7 @@ const SendSetupScreen = ({
 
       // Verify the type matches the screen we are on.
       if (parsedData.tokenId && parsedData.tokenId !== tokenId) {
-        setErrors([
-          "Sending different coin or token than selected, go to the target coin screen and try again"
-        ]);
+        setErrors([t("errorWrongCoin")]);
         return;
       }
 
@@ -518,7 +514,7 @@ const SendSetupScreen = ({
       }
       parsedData.amount && setSendAmount(parsedData.amount);
     },
-    [tokenId]
+    [tokenId, t]
   );
   useEffect(() => {
     const sendAmountNumber = parseFloat(sendAmount);
@@ -572,7 +568,7 @@ const SendSetupScreen = ({
         {qrOpen && (
           <QROverlayScreen>
             <Spacer small />
-            <H2 center>Scan QR Code</H2>
+            <H2 center>{t("scanQrCode")}</H2>
             <Spacer small />
 
             <View
@@ -606,7 +602,7 @@ const SendSetupScreen = ({
             <Button
               nature="cautionGhost"
               onPress={() => setQrOpen(false)}
-              text="Cancel Scan"
+              text={t("cancelScan")}
             />
           </QROverlayScreen>
         )}
@@ -651,7 +647,9 @@ const SendSetupScreen = ({
                 <Spacer small />
               </>
             )}
-            <T center>Balance ({displaySymbol || "---"})</T>
+            <T center>
+              {t("balance")} ({displaySymbol || "---"})
+            </T>
             <H2 center>{availableFundsDisplay}</H2>
 
             {fiatDisplayTotal && (
@@ -661,7 +659,7 @@ const SendSetupScreen = ({
             )}
             <Spacer small />
 
-            <T>Send To:</T>
+            <T>{t("sendTo")}:</T>
             <Spacer tiny />
             <View>
               <StyledTextInput
@@ -692,23 +690,24 @@ const SendSetupScreen = ({
                 }}
               >
                 <T center spacing="loose" type="primary" size="small">
-                  <Ionicons name="ios-clipboard" size={18} /> Paste
+                  <Ionicons name="ios-clipboard" size={18} /> {t("paste")}
                 </T>
               </StyledButton>
               <StyledButton
                 nature="ghost"
-                text="Scan QR"
+                text={t("scanQr")}
                 onPress={() => setQrOpen(true)}
               >
                 <T center spacing="loose" type="primary" size="small">
-                  <Ionicons name="ios-qr-code-outline" size={18} /> Scan QR
+                  <Ionicons name="ios-qr-code-outline" size={18} />{" "}
+                  {t("scanQr")}
                 </T>
               </StyledButton>
             </ButtonArea>
             <Spacer />
 
             <AmountRow>
-              <T>Amount:</T>
+              <T>{t("amount")}:</T>
               <View>
                 <T size="small" monospace right>
                   {sendAmountCryptoFormatted || "0"} {displaySymbol}
@@ -778,7 +777,7 @@ const SendSetupScreen = ({
                 }}
               >
                 <T center spacing="loose" type="primary" size="small">
-                  <Ionicons name="ios-color-wand" size={18} /> Send Max
+                  <Ionicons name="ios-color-wand" size={18} /> {t("sendMax")}
                 </T>
               </StyledButton>
             </AmountButtonArea>
@@ -788,12 +787,12 @@ const SendSetupScreen = ({
           <Spacer fill />
           <Spacer small />
           <ActionButtonArea>
-            <Button onPress={goNextStep} text="Next Step" />
+            <Button onPress={goNextStep} text={t("nextStep")} />
             <Spacer small />
             <Button
               nature="cautionGhost"
               onPress={() => navigation.navigate("Home")}
-              text="Cancel"
+              text={t("cancel")}
             />
           </ActionButtonArea>
           <Spacer />

@@ -40,6 +40,7 @@ import { FullState } from "../data/store";
 
 import { getPostageRates } from "../api/pay.badger";
 import babelConfig from "../babel.config";
+import useTranslation from "../hooks/useTranslation";
 
 const ScreenWrapper = styled(SafeAreaView)`
   height: 100%;
@@ -123,6 +124,8 @@ const SendConfirmScreen = ({
   keypair,
   spotPrices
 }: Props) => {
+  const { t } = useTranslation("SendConfirmScreen");
+
   if (!activeAccount || !keypair) {
     navigation.goBack();
     // return <View></View>;
@@ -344,7 +347,7 @@ const SendConfirmScreen = ({
         </IconArea>
 
         <Spacer small />
-        <H2 center>Sending</H2>
+        <H2 center>{t("sending")}</H2>
         <Spacer small />
         <H2 center weight="bold">
           {sendAmountBase.toFormat() || "--"} {displaySymbol}
@@ -355,7 +358,7 @@ const SendConfirmScreen = ({
           </T>
         )}
         <Spacer medium />
-        <H2 center>To Address</H2>
+        <H2 center>{t("toAddress")}</H2>
         <Spacer />
         <T size="small" center>
           {protocol}:
@@ -369,7 +372,7 @@ const SendConfirmScreen = ({
         {postOfficeAvailable && <Spacer medium />}
         {postOfficeAvailable && (
           <PostOfficeArea>
-            <T weight="bold">Use Post Office?</T>
+            <T weight="bold">{t("usePostOffice")}</T>
             <Switch
               trackColor={{ false: "#767577", true: "#11a87e" }}
               thumbColor={usePostOffice ? "#f5dd4b" : "#f4f3f4"}
@@ -381,9 +384,9 @@ const SendConfirmScreen = ({
         )}
         {usePostOffice && postOfficeData && (
           <T size="small" center>
-            Fee Rate: {postOfficeData.stamps[0].rateDecimal}{" "}
-            {postOfficeData.stamps[0].symbol} per each {postOfficeData.weight}{" "}
-            bytes
+            {t("feeRate")}: {postOfficeData.stamps[0].rateDecimal}{" "}
+            {postOfficeData.stamps[0].symbol} {t("perEach")}{" "}
+            {postOfficeData.weight} {t("bytes")}
           </T>
         )}
         <Spacer small />
@@ -404,7 +407,7 @@ const SendConfirmScreen = ({
             {!sendError && (
               <SwipeButton
                 swipeFn={() => signSendTransaction()}
-                labelAction="To Send"
+                labelAction={t("toSend")}
               />
             )}
 
@@ -412,7 +415,7 @@ const SendConfirmScreen = ({
 
             <Button
               nature="cautionGhost"
-              text="Cancel Transaction"
+              text={t("cancelTransaction")}
               onPress={() => navigation.goBack()}
             />
           </ButtonsContainer>
