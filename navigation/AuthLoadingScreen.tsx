@@ -11,6 +11,7 @@ import { getAccount } from "../data/accounts/actions";
 import { addressToSlp, addressToCash } from "../utils/account-utils";
 import { getType } from "../utils/schemeParser-utils";
 import { FullState } from "../data/store";
+import useTranslation from "../hooks/useTranslation";
 
 const Wrapper = styled(View)`
   justify-content: center;
@@ -47,6 +48,7 @@ const AuthLoadingScreen = ({
   mnemonic,
   getAccount
 }: Props) => {
+  const { t } = useTranslation("AuthLoadingScreen");
   const navParams = route.params;
 
   const handleDeepLink = useCallback(
@@ -88,8 +90,7 @@ const AuthLoadingScreen = ({
       });
 
       if (amountsFormatted.length > 1) {
-        parseError =
-          "Badger Wallet currently only supports sending one coin at a time.  The URI is requesting multiple coins.";
+        parseError = t("parseErrorMultipleCoins");
       } else if (amountsFormatted.length === 1) {
         const target = amountsFormatted[0];
         tokenId = target.tokenId;
@@ -107,7 +108,7 @@ const AuthLoadingScreen = ({
             ? await addressToCash(formattedURI)
             : await addressToSlp(formattedURI);
       } catch (e) {
-        parseError = `Invalid address detected`;
+        parseError = t("parseErrorInvalidAddress");
       }
 
       navigation.navigate("SendSetup", {
@@ -119,7 +120,7 @@ const AuthLoadingScreen = ({
         uriAmount: amountFormatted
       });
     },
-    [navigation]
+    [navigation, t]
   );
   // re-generate accounts keypair then go to Main.
   useEffect(() => {
@@ -141,7 +142,7 @@ const AuthLoadingScreen = ({
       <InnerWrapper>
         <ActivityIndicator size="large" color="green" />
         <Spacer />
-        <T monospace>Herding Badgers</T>
+        <T monospace>{t("herdingBadgers")}</T>
       </InnerWrapper>
     </Wrapper>
   );

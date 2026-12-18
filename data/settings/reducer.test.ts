@@ -1,5 +1,10 @@
 import settingsReducer, { initialState } from "./reducer";
-import { addTokenToFavorites, removeTokenFromFavorites } from "./actions";
+import {
+  addTokenToFavorites,
+  removeTokenFromFavorites,
+  setLanguage
+} from "./actions";
+import { SET_LANGUAGE } from "./constants";
 
 describe("settings::reducer", () => {
   it("should return the initial state", () => {
@@ -66,6 +71,26 @@ describe("settings::reducer", () => {
         tokenFavorites: ["tokenId1", "tokenId2"]
       };
       expect(stateAfter).toEqual(expectedState);
+    });
+  });
+
+  describe("handles setting language", () => {
+    it("sets a supported language", () => {
+      const stateBefore = { ...initialState };
+      const stateAfter = settingsReducer(stateBefore, setLanguage("ar"));
+
+      const expectedState = { ...initialState, language: "ar" };
+      expect(stateAfter).toEqual(expectedState);
+    });
+
+    it("ignores an unsupported language", () => {
+      const stateBefore = { ...initialState, language: "en" as const };
+      const stateAfter = settingsReducer(stateBefore, {
+        type: SET_LANGUAGE,
+        payload: "xx"
+      });
+
+      expect(stateAfter).toEqual(stateBefore);
     });
   });
 });

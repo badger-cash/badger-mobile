@@ -5,6 +5,7 @@ import { NavigationScreenProps } from "react-navigation";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
 
 import { Button, T, H1, Spacer } from "../atoms";
+import useTranslation from "../hooks/useTranslation";
 
 const ScreenCover = styled(View)`
   flex: 1;
@@ -29,6 +30,7 @@ type Props = NavigationScreenProps & {
 };
 
 const Bip70SuccessScreen = ({ navigation, route }: Props) => {
+  const { t } = useTranslation("Bip70SuccessScreen");
   const { txid } = route.params;
   return (
     <ScreenCover>
@@ -45,11 +47,11 @@ const Bip70SuccessScreen = ({ navigation, route }: Props) => {
           <TopArea>
             <Spacer />
             <H1 center type="inverse" weight="bold">
-              Success!
+              {t("success")}
             </H1>
             <Spacer tiny />
             <T size="large" type="inverse" center>
-              Payment sent to merchant
+              {t("paymentSentToMerchant")}
             </T>
           </TopArea>
           <ReceiptArea>
@@ -58,7 +60,7 @@ const Bip70SuccessScreen = ({ navigation, route }: Props) => {
             </T>
             <Spacer />
             <T center type="inverse" size="small" monospace>
-              Transaction ID
+              {t("transactionId")}
             </T>
             <Spacer tiny />
             <T center type="inverse" size="small" monospace>
@@ -74,7 +76,7 @@ const Bip70SuccessScreen = ({ navigation, route }: Props) => {
                 marginRight: 8
               }}
               onPress={() => navigation.navigate("Home")}
-              text="Finish"
+              text={t("finish")}
             />
             <Spacer small />
           </BottomArea>

@@ -11,6 +11,7 @@ import ReceiveScreen from "../screens/ReceiveScreen";
 import LogoutScreen from "../screens/LogoutScreen";
 import ContactUsScreen from "../screens/ContactUsScreen";
 import SelectCurrencyScreen from "../screens/SelectCurrencyScreen";
+import SelectLanguagesScreen from "../screens/SelectLanguagesScreen";
 import RequestScreen from "../screens/RequestScreen";
 import FAQScreen from "../screens/FAQScreen";
 import KeySweepScreen from "../screens/KeySweepScreen";
@@ -26,11 +27,14 @@ import { ViewTermsOfUseScreen } from "../screens/TermsOfUseScreen";
 import { ViewPrivacyNoticeScreen } from "../screens/PrivacyNoticeScreen";
 
 import { spaceBadger as theme } from "../themes/spaceBadger";
+import useTranslation from "../hooks/useTranslation";
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 
 const HomeStack = () => {
+  const { t } = useTranslation("MainTabNavigator");
+
   return (
     <Stack.Navigator
       screenOptions={{
@@ -59,13 +63,15 @@ const HomeStack = () => {
       <Stack.Screen
         name="RequestSetup"
         component={RequestScreen}
-        options={{ title: "Request" }}
+        options={{ title: t("request") }}
       />
     </Stack.Navigator>
   );
 };
 
 const MenuStack = () => {
+  const { t } = useTranslation("MainTabNavigator");
+
   return (
     <Stack.Navigator
       screenOptions={{
@@ -83,50 +89,57 @@ const MenuStack = () => {
       <Stack.Screen
         name="Menu"
         component={MenuScreen}
-        options={{ title: "Menu" }}
+        options={{ title: t("menu") }}
       />
       <Stack.Screen
         name="ViewSeedPhrase"
         component={ViewSeedScreen}
-        options={{ title: "View Seed" }}
+        options={{ title: t("viewSeed") }}
       />
       <Stack.Screen
         name="FAQScreen"
         component={FAQScreen}
-        options={{ title: "F.A.Q." }}
+        options={{ title: t("faq") }}
       />
       <Stack.Screen
         name="SweepScreen"
         component={KeySweepScreen}
-        options={{ title: "Sweep" }}
+        options={{ title: t("sweep") }}
       />
       <Stack.Screen
         name="ContactUsScreen"
         component={ContactUsScreen}
-        options={{ title: "Contact Us" }}
+        options={{ title: t("contactUs") }}
       />
       <Stack.Screen
         name="LogoutScreen"
         component={LogoutScreen}
-        options={{ title: "Logout?" }}
+        options={{ title: t("logout") }}
       />
       <Stack.Screen
         name="SelectCurrencyScreen"
         component={SelectCurrencyScreen}
-        options={{ title: "Select Currency" }}
+        options={{ title: t("selectCurrency") }}
+      />
+      <Stack.Screen
+        name="SelectLanguagesScreen"
+        component={SelectLanguagesScreen}
+        options={{ title: t("selectLanguage") }}
       />
     </Stack.Navigator>
   );
 };
 
 const ReceiveStack = () => {
+  const { t } = useTranslation("MainTabNavigator");
+
   return (
     <Stack.Navigator>
       <Stack.Screen
         name="Receive"
         component={ReceiveScreen}
         options={{
-          title: "Receive",
+          title: t("receive"),
           headerShown: true,
           headerTitleAlign: "center"
         }}
@@ -136,6 +149,8 @@ const ReceiveStack = () => {
 };
 
 const BottomTabNavigator = () => {
+  const { t } = useTranslation("MainTabNavigator");
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -168,14 +183,28 @@ const BottomTabNavigator = () => {
         }
       }}
     >
-      <Tab.Screen name="Home" component={HomeStack} />
-      <Tab.Screen name="Receive" component={ReceiveStack} />
-      <Tab.Screen name="Menu" component={MenuStack} />
+      <Tab.Screen
+        name="Home"
+        component={HomeStack}
+        options={{ tabBarLabel: t("tabHome") }}
+      />
+      <Tab.Screen
+        name="Receive"
+        component={ReceiveStack}
+        options={{ tabBarLabel: t("tabReceive") }}
+      />
+      <Tab.Screen
+        name="Menu"
+        component={MenuStack}
+        options={{ tabBarLabel: t("tabMenu") }}
+      />
     </Tab.Navigator>
   );
 };
 
 const SendStack = () => {
+  const { t } = useTranslation("MainTabNavigator");
+
   return (
     <Stack.Navigator
       screenOptions={{
@@ -194,21 +223,21 @@ const SendStack = () => {
         name="SendSetup"
         component={SendSetupScreen}
         options={{
-          title: "Setup Transaction"
+          title: t("setupTransaction")
         }}
       />
       <Stack.Screen
         name="SendConfirm"
         component={SendConfirmScreen}
         options={{
-          title: "Confirm & Send"
+          title: t("confirmAndSend")
         }}
       />
       <Stack.Screen
         name="Bip70Confirm"
         component={Bip70ConfirmScreen}
         options={{
-          title: "Payment Request"
+          title: t("paymentRequest")
         }}
       />
       <Stack.Screen

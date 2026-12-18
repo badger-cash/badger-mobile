@@ -1,0 +1,227 @@
+{
+  "pages": {
+    "AuthLoadingScreen": {
+      "herdingBadgers": "رعي البادجر",
+      "parseErrorInvalidAddress": "لوحظ عنوان غير صالح",
+      "parseErrorMultipleCoins": "تدعم محفظة Badger حاليًا إرسال عملة واحدة فقط في كل مرة. لكن URI يطلب عملات متعددة."
+    },
+    "Bip70ConfirmScreen": {
+      "addAmount": "أضف مقدارا",
+      "cancel": "ألغ",
+      "cancelPayment": "ألغ الدفع",
+      "errorSendingPayment": "خطأ عند إرسال الدفع.",
+      "invalidPaymentRequest": "طلب الدفع هذا غير صالح أو منتهي أو مدفوع مسبقا، رجاء تأكد من البائع ثم حاول مجددا.",
+      "loadingTransactionDetails": "يُحمّل تفاصيل المعاملة...",
+      "memo": "ملاحظة",
+      "paymentAmount": "مبلغ الدفع",
+      "paymentUrl": "عنوان URL للدفع",
+      "sendingPayment": "إرسال دفعة",
+      "toSend": "للإرسال"
+    },
+    "Bip70SuccessScreen": {
+      "finish": "انتهى",
+      "paymentSentToMerchant": "أرسلت الدفعة إلى البائع",
+      "success": "تمت!",
+      "transactionId": "رمز المعاملة"
+    },
+    "ContactUsScreen": {
+      "badgerWalletGroup": "مجموعة محفظة بادجر",
+      "email": "البريد الإلكتروني",
+      "enjoyingWallet": "نأمل أن تكون مستمتعًا بمحفظة بادجر",
+      "getInTouch": "إن رغبت بطرح رأيك أو السؤال أو التواصل معنا لسبب آخر يمكنك التواصل مع الفريق عبر البريد الإلكتروني أو تلغرام",
+      "telegram": "تلغرام"
+    },
+    "CreateWalletScreen": {
+      "loadingWallet": "جاري تحميل المحفظة..."
+    },
+    "FAQScreen": {
+      "faq1Body": "محفظة بادجر هي محفظة لبيتكوين كاش ومصكوكات SLP، صممت مع أولوية للاستخدام اليومي المبسّط.",
+      "faq1Title": "ما هي محفظة بادجر؟",
+      "faq2Body": "بيتكوين كاش (BCH) وآلاف من مصكوكات SLP.",
+      "faq2Title": "ما هي العملات التي تدعمها محفظة بادجر؟",
+      "faq3Body": "بيتكوين كاش (BCH) هي نظام نقد إلكتروني من الند إلى الند للعالم. تمكن BCH الدفع بلا إذن للمعاملات الصغيرة، والدفع اليومي وصفقات الأعمال وكل ما بين ذلك.",
+      "faq3Title": "ما هي بيتكوين كاش (BCH)؟",
+      "faq4Body": "إن SLP هو نظام مصكوكات مبني على شبكة بيتكوين كاش. تسمح SLP لأي شخص أو مؤسسة بإنشاء وإرسال واستقبال مصكوكاتهم الخاصة كيفما أرادوا.",
+      "faq4Body2": "تمكن مصكوكات SLP مئات الاستخدامات الجديدة على شبكة BCH. من أنظمة التصويت، الجوائز ونقاط الولاء، أنظمة التذاكر، الدفع عند حدث ما والكثير الكثير غيرها.",
+      "faq4Title": "ما هي مصكوكات ميفاق السجلات المبسط (SLP)؟",
+      "faq5Body": "استقبال المصكوكات مجاني، لكن إرسالها يتطلب قليلا من بيتكوين كاش (BCH) لدفع رسوم المعاملة - عادة ~0.00000400 BCH.",
+      "faq5Body2": "تأكد من امتلاكك قليلا من BCH في محفظتك ثم حاول مجددا.",
+      "faq5Title": "لم لا أستطيع إرسال مصكوكات؟",
+      "faq6Body": "بادجر تستخدم عنوانا واحدا لكل المعاملات. هذا يعني أن المعاملات من وإلى بادجر يمكن ربطها بأدوات التحليل بسهولة نسبيا.",
+      "faq6Body2": "سنقدم تحديثات تركز على الخصوصية في المستقبل.",
+      "faq6Title": "ما درجة الخصوصية في بادجر؟",
+      "faq7Body": "لا. لا ينصح بالاحتفاظ بكثير من المال في أي محفظة جوال.",
+      "faq7Body2": "استخدم بادجر كما تستخدم محفظتك الاعتيادية. احتفظ بقليل من BCH والمصكوكات بها للدفع، لكن احتفظ بالباقي في محفظة عتادية آمنة.",
+      "faq7Title": "هل أحتفظ بمبلغ كبير في بادجر؟"
+    },
+    "HomeScreen": {
+      "backupSeedNotice": "يرجى نسخ عبارة البذور احتياطيا",
+      "badger": "بادجر",
+      "bchAndSlpWallet": "محفظة BCH و SLP",
+      "bitcoinCash": "بيتكوين كاش",
+      "bitcoinCashWallet": "محفظة بيتكوين كاش",
+      "initialSetup": "الإعداد الأولي...",
+      "noTokensFound": "لا مصكوكات SLP في حوزتك حتى الآن",
+      "slpTokens": "مصكوكات SLP",
+      "slpTokensFavorites": "مصكوكات SLP - المفضلة"
+    },
+    "KeySweepScreen": {
+      "balanceToSweep": "الرصيد المراد سحبه",
+      "bitcoinCash": "بيتكوين كاش",
+      "cancelScan": "إلغاء المسح",
+      "confirmSweep": "تأكيد السحب",
+      "errorScanningPaperWallet": "خطأ في فحص المحفظة الورقية",
+      "errorSweepFailed": "فشل السحب، تأكد من أن محفظتك أو المحفظة الورقية تحتوي على BCH كافٍ لرسوم المعاملة",
+      "multipleSlpTokensDetected": "تم اكتشاف عدة مصكوكات SLP، اختر واحدة لسحبها أولاً...",
+      "noBalancesFound": "لم يعثر على رصيد في هذه المحفظة الورقية",
+      "noBalancesWait": "إن كان المبلغ يظهر في مستكشف المعاملات، انتظر لبضع دقائق ثم حاول مجددا.",
+      "openCamera": "افتح الكاميرا",
+      "openQrScanner": "افتح قارئ الرمز التربيعي",
+      "pleaseTryAgain": "يرجى المحاولة مجددا",
+      "recoverIntro": "لاسترداد بيتكوين كاش (BCH) أو مصكوكات SLP من محفظة ورقية، اتبع الخطوات أدناه.",
+      "reviewDetails": "مراجعة التفاصيل",
+      "scanQr": "مسح الرمز التربيعي",
+      "scanQrCode": "مسح الرمز التربيعي",
+      "slpToken": "مصكوكة SLP",
+      "step1": "1. امسح رمز QR الخاص الموجود على المحفظة الورقية.",
+      "step2": "2. اختر مصكوكة إذا كان هناك أكثر من واحدة.",
+      "step3": "3. راجع التفاصيل.",
+      "step4": "4. اسحب الرصيد إلى محفظة بادجر.",
+      "step5": "5. كرر العملية حتى يتم سحب جميع BCH والمصكوكات.",
+      "sweepAgain": "اسحب مجددا إن كانت المحفظة الورقية تحوي أكثر من نوع من مصكوكات SLP.",
+      "sweepFunds": "سحب الأموال",
+      "sweepSuccess": "تم السحب بنجاح!",
+      "wif": "WIF"
+    },
+    "LogoutScreen": {
+      "aboutToLogout": "أنت على وشك تسجيل الخروج من محفظتك. سيتعين عليك استخدام عبارة البذور للوصول للمبالغ المحفوظة مرة أخرى.",
+      "cancel": "ألغ",
+      "ifSeedLost": "إذا فقدت عبارة البذور، لن يمكننا استعادة محفظتك.",
+      "makeSureBackup": "تأكد من أنك حفظت عبارة البذور في مكان آمن قبل تسجيل الخروج.",
+      "swipeAction": "لتسجيل الخروج",
+      "swipeHalfway": "استمر",
+      "swipeRelease": "أطلق لتسجيل الخروج"
+    },
+    "MainTabNavigator": {
+      "confirmAndSend": "تأكيد وإرسال",
+      "contactUs": "تواصل معنا",
+      "faq": "الأسئلة الشائعة",
+      "logout": "تسجيل الخروج؟",
+      "menu": "القائمة",
+      "paymentRequest": "طلب دفع",
+      "receive": "استقبال",
+      "request": "طلب",
+      "selectCurrency": "اختر العملة",
+      "selectLanguage": "اختر اللغة",
+      "setupTransaction": "إعداد المعاملة",
+      "sweep": "سحب",
+      "tabHome": "الرئيسية",
+      "tabMenu": "القائمة",
+      "tabReceive": "استقبال",
+      "viewSeed": "عرض البذور"
+    },
+    "MenuScreen": {
+      "contactUs": "تواصل معنا",
+      "currency": "العملة",
+      "faq": "الأسئلة الشائعة",
+      "language": "اللغة",
+      "logout": "تسجيل الخروج",
+      "paperWalletSweep": "سحب محفظة ورقية",
+      "privacyPolicy": "سياسة الخصوصية",
+      "termsOfUse": "شروط الاستخدام",
+      "viewSeedPhrase": "عرض عبارة البذور"
+    },
+    "ReceiveScreen": {
+      "bch": "BCH",
+      "bitcoinCash": "بيتكوين كاش (BCH)",
+      "copiedBchAddress": "نُسخ عنوان BCH",
+      "copiedSlpAddress": "نُسخ عنوان SLP",
+      "scanPublicKey": "امسح العنوان العام أدناه لاستلام الأموال. انقر على الرمز التربيعي لنسخ العنوان.",
+      "simpleToken": "مصكوكات مبسطة (SLP)",
+      "slp": "SLP",
+      "tapToShow": "انقر للإظهار"
+    },
+    "RequestScreen": {
+      "amount": "المبلغ",
+      "amountRequired": "المبلغ مطلوب",
+      "copiedToClipboard": "نُسخ إلى الحافظة",
+      "requesting": "طلب"
+    },
+    "RestoreWalletScreen": {
+      "cancel": "ألغ",
+      "enterMnemonic": "أدخل الـ 12 كلمة المشكلة لعبارة البذور لاستعادة محفظة سابقة",
+      "errorEmptyMnemonic": "عبارة البذور / التذكيرية لا يمكن أن تكون فارغة",
+      "errorInvalidMnemonic": "عبارة تذكيرية غير صالحة، تأكد من عبارة الاستعادة وحاول مجددا",
+      "mnemonicPlaceholder": "أدخل عبارة النسخ الاحتياطي / التذكيرية",
+      "restoreWallet": "استعادة المحفظة"
+    },
+    "SelectCurrencyScreen": {
+      "activeCurrency": "العملة النشطة"
+    },
+    "SelectLanguagesScreen": {
+      "activeLanguage": "اللغة المفعلة"
+    },
+    "SendConfirmScreen": {
+      "bytes": "بايت",
+      "cancelTransaction": "إلغاء المعاملة",
+      "feeRate": "نسبة العمولة",
+      "perEach": "لكل",
+      "sending": "جاري الإرسال",
+      "toAddress": "إلى العنوان",
+      "toSend": "للإرسال",
+      "usePostOffice": "استخدام خدمة مركز البريد؟"
+    },
+    "SendSetupScreen": {
+      "amount": "المبلغ",
+      "balance": "الرصيد",
+      "cancel": "ألغ",
+      "cancelScan": "إلغاء المسح",
+      "errorAmountRequired": "المبلغ مطلوب",
+      "errorInsufficientFunds": "لا يمكن إرسال مبلغ أكبر من الرصيد المتاح",
+      "errorInvalidAddress": "عنوان غير صالح، يرجى التحقق والمحاولة مجددا.",
+      "errorMultipleCoins": "محفظة بادجر تدعم حاليا إرسال عملة أو مصكوكة واحدة في كل مرة. الـ URI يطلب إرسال أكثر من عملة.",
+      "errorOnlyBchAddress": "يمكن إرسال بيتكوين كاش (BCH) فقط إلى عناوين كاش التي تبدأ بـ 'bitcoincash:'",
+      "errorOnlySlpAddress": "يمكن إرسال مصكوكات SLP فقط إلى عناوين Simpleledger التي تبدأ بـ 'simpleledger:'",
+      "errorWrongCoin": "تحاول إرسال عملة أو مصكوكة مختلفة عن المحددة، انتقل إلى شاشة العملة المطلوبة وحاول مجددا",
+      "nextStep": "الخطوة التالية",
+      "paste": "لصق",
+      "scanQr": "مسح QR",
+      "scanQrCode": "مسح الرمز التربيعي",
+      "sendMax": "إرسال الكل",
+      "sendTo": "إرسال إلى"
+    },
+    "SendSuccessScreen": {
+      "finish": "انتهى",
+      "sent": "تم الإرسال",
+      "success": "تم!",
+      "to": "إلى"
+    },
+    "SwipeButton": {
+      "slide": "اسحب"
+    },
+    "ViewSeedScreen": {
+      "intro": "هذه العبارة هي المفتاح للأموال في هذه المحفظة.",
+      "losingWarning": "ضياع هذه العبارة يعني فقدان الوصول لهذه المحفظة. إذا أضعتها لن يمكننا استعادة عبارة البذور أو المحفظة.",
+      "privateAreaPrompt": "أنا في مكان خاص آمن وأريد رؤية عبارة البذور",
+      "revealSeedPhrase": "اكشف عبارة البذور",
+      "writeDownWarning": "اكتب العبارة المكونة من 12 كلمة بالترتيب، احتفظ بها في مكان آمن ولا تشاركها مع أي أحد لا تأمنه على الوصول لمحفظتك."
+    },
+    "WalletDetailScreen": {
+      "balance": "الرصيد",
+      "fullHistory": "السجل كاملا",
+      "mayTakeFewMinutes": "قد يستغرق هذا بضع دقائق.",
+      "request": "طلب",
+      "send": "إرسال",
+      "tokenIdCopied": "نُسخ رمز المصكوكة إلى الحافظة",
+      "transactionHistory": "سجل المعاملات (بحد أقصى 30)",
+      "transactionHistoryUpdating": "جاري تحديث سجل المعاملات..."
+    },
+    "WelcomeScreen": {
+      "description": "محفظة بيتكوين كاش (BCH) ومصكوكات (SLP)",
+      "newWallet": "محفظة جديدة",
+      "restoreWallet": "استعادة محفظة",
+      "walletName": "محفظة بادجر",
+      "welcomeMessage": "بوابتك لعالم بيتكوين كاش (BCH)"
+    }
+  }
+}

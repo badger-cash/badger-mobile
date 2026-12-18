@@ -7,6 +7,7 @@ import { spaceBadger } from "../../themes/spaceBadger";
 import T from "../T";
 import Spacer from "../Spacer";
 import Ionicons from "react-native-vector-icons/Ionicons";
+import useTranslation from "../../hooks/useTranslation";
 
 const SWIPEABLE_WIDTH_PERCENT = 78;
 
@@ -51,6 +52,7 @@ interface Props {
 }
 
 const SwipeButtonAtom = ({ swipeFn, labelAction }: Props) => {
+  const { t } = useTranslation("SwipeButton");
   const [visible, setVisible] = useState(true);
   const [sliderValue, setSliderValue] = useState(0);
 
@@ -83,7 +85,7 @@ const SwipeButtonAtom = ({ swipeFn, labelAction }: Props) => {
         color="#11a87e"
       />
       <T center={true} weight={"bold"} type={"primary"}>
-        {visible ? `Slide ${labelAction}` : ""}
+        {visible ? `${t("slide")} ${labelAction}` : ""}
       </T>
       <Spacer tiny />
       {visible && (

@@ -9,6 +9,7 @@ import { Spacer, T } from "../atoms";
 import { hasMnemonicSelector } from "../data/accounts/selectors";
 import { getAccount } from "../data/accounts/actions";
 import { FullState } from "../data/store";
+import useTranslation from "../hooks/useTranslation";
 
 const ScreenWrapper = styled(SafeAreaView)`
   align-items: center;
@@ -33,6 +34,8 @@ type PropsFromRedux = ConnectedProps<typeof connector>;
 type Props = PropsFromRedux & PropsFromParent;
 
 const CreateWalletScreen = ({ navigation, isCreated, getAccount }: Props) => {
+  const { t } = useTranslation("CreateWalletScreen");
+
   useEffect(() => {
     if (isCreated) {
       navigation.navigate("Main");
@@ -45,7 +48,7 @@ const CreateWalletScreen = ({ navigation, isCreated, getAccount }: Props) => {
     <ScreenWrapper>
       <ActivityIndicator size="large" color="green" />
       <Spacer />
-      <T monospace>Loading Wallet...</T>
+      <T monospace>{t("loadingWallet")}</T>
     </ScreenWrapper>
   );
 };

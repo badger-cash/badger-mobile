@@ -9,6 +9,7 @@ import { NavigationScreenProps } from "react-navigation";
 import styled from "styled-components";
 
 import { T, Spacer } from "../atoms";
+import useTranslation from "../hooks/useTranslation";
 
 const ScreenWrapper = styled(ScrollView)`
   padding: 7px 16px;
@@ -31,6 +32,8 @@ const FAQItem = ({ title, children }: FAQProps) => (
 type Props = NavigationScreenProps & {};
 
 const FAQScreen = (props: Props) => {
+  const { t } = useTranslation("FAQScreen");
+
   return (
     <SafeAreaView
       style={{
@@ -42,26 +45,19 @@ const FAQScreen = (props: Props) => {
           flexGrow: 1
         }}
       >
-        <FAQItem title="What is Badger Wallet?">
-          <T>
-            Badger Wallet is a Bitcoin Cash (BCH) and SLP token wallet, designed
-            to prioritize simplicity for everyday use.
-          </T>
+        <FAQItem title={t("faq1Title")}>
+          <T>{t("faq1Body")}</T>
           <TouchableOpacity
             onPress={() => Linking.openURL("http://www.badger.cash")}
           >
             <T type="accent">badger.cash</T>
           </TouchableOpacity>
         </FAQItem>
-        <FAQItem title="Which cryptocurrencies does Badger wallet support?">
-          <T>Bitcoin Cash (BCH) and thousands of SLP tokens.</T>
+        <FAQItem title={t("faq2Title")}>
+          <T>{t("faq2Body")}</T>
         </FAQItem>
-        <FAQItem title="What is Bitcoin Cash (BCH)?">
-          <T>
-            Bitcoin Cash (BCH) is a peer-to-peer electronic cash system for the
-            world. BCH enables permissionless spending for micro transactions,
-            everyday spending, large business deals, and everything in between.
-          </T>
+        <FAQItem title={t("faq3Title")}>
+          <T>{t("faq3Body")}</T>
           <TouchableOpacity
             onPress={() => Linking.openURL("https://bitcoincash.org")}
           >
@@ -69,18 +65,10 @@ const FAQScreen = (props: Props) => {
           </TouchableOpacity>
         </FAQItem>
 
-        <FAQItem title="What are Simple Ledger Protocol (SLP) tokens?">
-          <T>
-            SLP is a token system built upon the Bitcoin Cash network. SLP
-            tokens allow anyone - or business - to create, send, and receive
-            their own tokens for whatever they want.
-          </T>
+        <FAQItem title={t("faq4Title")}>
+          <T>{t("faq4Body")}</T>
           <Spacer small />
-          <T>
-            SLP tokens enable hundreds of new use-cases on the BCH network. From
-            voting systems, reward / loyalty points, ticketing systems, event
-            payouts, and many many more.
-          </T>
+          <T>{t("faq4Body2")}</T>
 
           <TouchableOpacity
             onPress={() => Linking.openURL("https://simpleledger.cash")}
@@ -89,39 +77,22 @@ const FAQScreen = (props: Props) => {
           </TouchableOpacity>
         </FAQItem>
 
-        <FAQItem title="Why can't I send tokens?">
-          <T>
-            Receiving tokens is free, but sending tokens requires a bit of
-            Bitcoin Cash (BCH) to pay the transaction fee - typically
-            ~0.00000400 BCH.
-          </T>
+        <FAQItem title={t("faq5Title")}>
+          <T>{t("faq5Body")}</T>
           <Spacer small />
-          <T>
-            Be sure to add a little bit of BCH to your wallet and try again.
-          </T>
+          <T>{t("faq5Body2")}</T>
         </FAQItem>
 
-        <FAQItem title="How private is Badger?">
-          <T>
-            Badger uses a single address for all transactions. This means
-            transactions to and from Badger can be linked together with analysis
-            relatively easily.
-          </T>
+        <FAQItem title={t("faq6Title")}>
+          <T>{t("faq6Body")}</T>
           <Spacer small />
-          <T>We will make updates focused on privacy in the future.</T>
+          <T>{t("faq6Body2")}</T>
         </FAQItem>
 
-        <FAQItem title="Should I store a lot of money in Badger?">
-          <T>
-            No. You probably shouldn't store a lot of money on any mobile
-            wallet.
-          </T>
+        <FAQItem title={t("faq7Title")}>
+          <T>{t("faq7Body")}</T>
           <Spacer small />
-          <T>
-            Treat Badger similar to your regular wallet. Keep some BCH and
-            tokens in it for spending, but store the rest of your crypto in a
-            secure hardware wallet.
-          </T>
+          <T>{t("faq7Body2")}</T>
         </FAQItem>
 
         <Spacer large />

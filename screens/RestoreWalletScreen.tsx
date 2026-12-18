@@ -17,6 +17,7 @@ import { hasMnemonicSelector } from "../data/accounts/selectors";
 
 import bcoin from "bcash";
 import { FullState } from "../data/store";
+import useTranslation from "../hooks/useTranslation";
 
 const Screen = styled(ScrollView)`
   padding: 0 16px;
@@ -64,6 +65,7 @@ type PropsFromRedux = ConnectedProps<typeof connector>;
 type Props = PropsFromParent & PropsFromRedux;
 
 const RestoreWalletScreen = ({ navigation, getAccount, isCreated }: Props) => {
+  const { t } = useTranslation("RestoreWalletScreen");
   const [mnemonic, setMnemonic] = useState("");
   const [inputError, setInputError] = useState<string | null>(null);
 
@@ -82,19 +84,16 @@ const RestoreWalletScreen = ({ navigation, getAccount, isCreated }: Props) => {
         }}
       >
         <Spacer />
-        <H1 center>Restore Wallet</H1>
+        <H1 center>{t("restoreWallet")}</H1>
         <Spacer />
-        <T center>
-          Enter your 12 word seed phrase or mnemonic to restore and access an
-          existing wallet
-        </T>
+        <T center>{t("enterMnemonic")}</T>
         <Spacer large />
         <StyledTextInput
           multiline
           editable
           autoCompleteType="off"
           autoCorrect={false}
-          placeholder="Enter Backup Phrase / Mnemonic"
+          placeholder={t("mnemonicPlaceholder")}
           value={mnemonic}
           onChangeText={text => {
             const sanitized = formatMnemonic(text);
@@ -114,42 +113,35 @@ const RestoreWalletScreen = ({ navigation, getAccount, isCreated }: Props) => {
         <Spacer fill />
         <Button
           onPress={() => navigation.goBack()}
-          text="Cancel"
+          text={t("cancel")}
           nature="cautionGhost"
         />
         <Spacer small />
 
         <Button
           onPress={() => {
-            let errorMessage = "Double check the recovery phrase and try again";
+            if (!mnemonic.length) {
+              setInputError(t("errorEmptyMnemonic"));
+              return;
+            }
 
-            let mnemonicMessage = "Invalid mnemonic";
+            let isValidMnemonic = false;
 
             try {
               new bcoin.Mnemonic(mnemonic);
-              mnemonicMessage = "Valid mnemonic";
+              isValidMnemonic = true;
             } catch (e) {
               console.error(e);
             }
 
-            if (mnemonicMessage === "Valid mnemonic") {
+            if (isValidMnemonic) {
               getAccount(mnemonic.trim());
               return;
             }
 
-            if (mnemonicMessage === "Invalid mnemonic") {
-              errorMessage = `${mnemonicMessage}, check the recovery phrase and try again`;
-            } else {
-              errorMessage = mnemonicMessage;
-            }
-
-            if (!mnemonic.length) {
-              errorMessage = "Seed Phrase / Mnemonic cannot be empty";
-            }
-
-            setInputError(errorMessage);
+            setInputError(t("errorInvalidMnemonic"));
           }}
-          text="Restore Wallet"
+          text={t("restoreWallet")}
         />
         <Spacer />
       </Screen>

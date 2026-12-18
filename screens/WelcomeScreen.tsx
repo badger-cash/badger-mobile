@@ -6,6 +6,7 @@ import styled from "styled-components";
 import { T, H1, H2, Spacer, Button } from "../atoms";
 
 import BadgerIcon from "../assets/images/icon-full.png";
+import useTranslation from "../hooks/useTranslation";
 
 const StyledWrapper = styled(SafeAreaView)`
   display: flex;
@@ -17,10 +18,12 @@ const StyledWrapper = styled(SafeAreaView)`
 type Props = NavigationScreenProps & {};
 
 const WelcomeScreen = ({ navigation }: Props) => {
+  const { t } = useTranslation("WelcomeScreen");
+
   return (
     <StyledWrapper>
       <Spacer />
-      <H1>Badger Wallet</H1>
+      <H1>{t("walletName")}</H1>
       <Spacer />
       <Image
         source={BadgerIcon}
@@ -40,10 +43,10 @@ const WelcomeScreen = ({ navigation }: Props) => {
             textAlign: "center"
           }}
         >
-          Your gateway to the world of Bitcoin Cash (BCH)
+          {t("welcomeMessage")}
         </H2>
         <Spacer small />
-        <T center>Bitcoin Cash (BCH) and Simple Token (SLP) wallet </T>
+        <T center>{t("description")}</T>
       </View>
 
       <View
@@ -53,12 +56,12 @@ const WelcomeScreen = ({ navigation }: Props) => {
       >
         <Button
           onPress={() => navigation.navigate("CreateWallet")}
-          text="New Wallet"
+          text={t("newWallet")}
         />
         <Spacer small />
         <Button
           onPress={() => navigation.navigate("RestoreFromBackup")}
-          text="Restore Wallet"
+          text={t("restoreWallet")}
         />
       </View>
     </StyledWrapper>

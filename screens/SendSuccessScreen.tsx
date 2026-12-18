@@ -23,6 +23,7 @@ import { formatFiatAmount } from "../utils/balance-utils";
 
 import { toSlpAddress, toCashAddress } from "bchaddrjs-slp";
 import { FullState } from "../data/store";
+import useTranslation from "../hooks/useTranslation";
 
 const ScreenCover = styled(View)`
   flex: 1;
@@ -78,6 +79,7 @@ const SendSuccessScreen = ({
   updateUtxos,
   updateTransactions
 }: Props) => {
+  const { t } = useTranslation("SendSuccessScreen");
   const { txParams } = route.params;
   const { to, from, value, data, transaction } = txParams;
 
@@ -149,7 +151,7 @@ const SendSuccessScreen = ({
         >
           <Spacer />
           <H1 center type="inverse" weight="bold">
-            Success!
+            {t("success")}
           </H1>
           <Spacer small />
           <IconArea>
@@ -166,7 +168,7 @@ const SendSuccessScreen = ({
           )}
           <Spacer />
           <H2 center weight="bold" type="inverse">
-            Sent
+            {t("sent")}
           </H2>
           <Spacer tiny />
           <H2 center weight="bold" type="inverse">
@@ -179,7 +181,7 @@ const SendSuccessScreen = ({
           )}
           <Spacer large />
           <H2 center type="inverse" weight="bold">
-            To
+            {t("to")}
           </H2>
           <Spacer small />
           <T center type="inverse">
@@ -215,7 +217,7 @@ const SendSuccessScreen = ({
               marginRight: 7
             }}
             onPress={() => navigation.navigate("Home")}
-            text="Finish"
+            text={t("finish")}
           />
           <Spacer small />
         </ScrollView>

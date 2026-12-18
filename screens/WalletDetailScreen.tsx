@@ -18,6 +18,7 @@ import FontAwesome from "react-native-vector-icons/FontAwesome";
 
 import useBlockheight from "../hooks/useBlockheight";
 import useSimpleledgerFormat from "../hooks/useSimpleledgerFormat";
+import useTranslation from "../hooks/useTranslation";
 
 import {
   getAddressSelector,
@@ -158,6 +159,7 @@ const WalletDetailScreen = ({
   addTokenToFavorites,
   removeTokenFromFavorites
 }: Props) => {
+  const { t } = useTranslation("WalletDetailScreen");
   const { tokenId } = route.params;
   const token = tokenId && tokensById[tokenId];
 
@@ -279,7 +281,7 @@ const WalletDetailScreen = ({
             <>
               <Spacer minimal />
               <T center size="small" type="primary">
-                Token ID copied to clipboard
+                {t("tokenIdCopied")}
               </T>
             </>
           )}
@@ -291,7 +293,7 @@ const WalletDetailScreen = ({
           </IconArea>
 
           <Spacer />
-          <T center>Balance</T>
+          <T center>{t("balance")}</T>
           <H1 center>
             {amountWhole}
             {amountDecimal ? <H2>.{amountDecimal}</H2> : null}
@@ -310,7 +312,7 @@ const WalletDetailScreen = ({
                   tokenId
                 })
               }
-              text="Request"
+              text={t("request")}
             />
             <Button
               onPress={() =>
@@ -319,7 +321,7 @@ const WalletDetailScreen = ({
                   params: { tokenId: tokenId }
                 })
               }
-              text="Send"
+              text={t("send")}
             />
           </ButtonGroup>
           <Spacer />
@@ -333,7 +335,7 @@ const WalletDetailScreen = ({
           size="small"
           type="muted"
         >
-          Transaction History (max 30)
+          {t("transactionHistory")}
         </T>
         <TransactionArea>
           {transactions.map((tx: Transaction) => {
@@ -410,10 +412,10 @@ const WalletDetailScreen = ({
             <>
               <Spacer small />
               <T size="small" type="muted" center>
-                Transaction history updating...
+                {t("transactionHistoryUpdating")}
               </T>
               <T size="xsmall" type="muted2" center>
-                This may take a few minutes.
+                {t("mayTakeFewMinutes")}
               </T>
               <Spacer small />
             </>
@@ -425,7 +427,7 @@ const WalletDetailScreen = ({
               type="muted2"
               onPress={() => Linking.openURL(explorerUrl)}
             >
-              Full History
+              {t("fullHistory")}
             </T>
             <Spacer small />
           </ExplorerRow>

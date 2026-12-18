@@ -12,6 +12,7 @@ import {
 } from "../data/accounts/selectors";
 import { T, Spacer, Button } from "../atoms";
 import { FullState } from "../data/store";
+import useTranslation from "../hooks/useTranslation";
 
 const Screen = styled(ScrollView)`
   padding: 0 16px;
@@ -54,6 +55,7 @@ type PropsFromRedux = ConnectedProps<typeof connector>;
 type Props = PropsFromParent & PropsFromRedux;
 
 const ViewSeedScreen = ({ mnemonic, viewSeed, address }: Props) => {
+  const { t } = useTranslation("ViewSeedScreen");
   const [showing, setShowing] = useState(false);
 
   const words = showing ? mnemonic : "---------- ".repeat(12).trim();
@@ -63,27 +65,19 @@ const ViewSeedScreen = ({ mnemonic, viewSeed, address }: Props) => {
     <SafeAreaView>
       <Screen>
         <Spacer />
-        <T center>This seed phrase is the key to the funds in this wallet.</T>
+        <T center>{t("intro")}</T>
         <Spacer small />
-        <T center>
-          Losing this phrase is losing access to this wallet. If lost we will be
-          unable to help you recover your Seed Phrase or wallet.
-        </T>
+        <T center>{t("losingWarning")}</T>
         <Spacer small />
-        <T center>
-          Write the 12-word seed phrase down in order, keep it safe, and do not
-          share it with anyone you do not trust with access to your wallet.
-        </T>
+        <T center>{t("writeDownWarning")}</T>
         <Spacer />
         <WordHolder>
           {!showing && (
             <Cover>
-              <T center>
-                I am in a private area and wish to see my seed phrase
-              </T>
+              <T center>{t("privateAreaPrompt")}</T>
               <Spacer />
               <Button
-                text="Reveal Seed Phrase"
+                text={t("revealSeedPhrase")}
                 onPress={() => {
                   setShowing(true);
                   viewSeed(address);

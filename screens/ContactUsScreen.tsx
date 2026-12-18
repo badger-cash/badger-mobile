@@ -11,6 +11,7 @@ import Ionicons from "react-native-vector-icons/Ionicons";
 import FontAwesome from "react-native-vector-icons/FontAwesome";
 
 import { T, Spacer } from "../atoms";
+import useTranslation from "../hooks/useTranslation";
 
 const ScreenWrapper = styled(ScrollView)`
   padding: 7px 16px;
@@ -19,6 +20,8 @@ const ScreenWrapper = styled(ScrollView)`
 type Props = NavigationScreenProps & {};
 
 const ContactUsScreen = (props: Props) => {
+  const { t } = useTranslation("ContactUsScreen");
+
   return (
     <SafeAreaView
       style={{
@@ -31,16 +34,12 @@ const ContactUsScreen = (props: Props) => {
         }}
       >
         <Spacer />
-        <T center>We hope you are enjoying Badger Wallet</T>
+        <T center>{t("enjoyingWallet")}</T>
         <Spacer small />
-        <T center>
-          If you wish to give feedback, ask a question, or contact us for
-          another reason, get in touch with the team through electronic mail or
-          Telegram
-        </T>
+        <T center>{t("getInTouch")}</T>
         <Spacer large />
         <T center>
-          <Ionicons name="ios-mail" size={22} /> Email
+          <Ionicons name="ios-mail" size={22} /> {t("email")}
         </T>
         <Spacer tiny />
         <TouchableOpacity
@@ -54,7 +53,7 @@ const ContactUsScreen = (props: Props) => {
         </TouchableOpacity>
         <Spacer />
         <T center>
-          <FontAwesome name="telegram" size={22} /> Telegram
+          <FontAwesome name="telegram" size={22} /> {t("telegram")}
         </T>
         <Spacer tiny />
         <TouchableOpacity
@@ -63,7 +62,7 @@ const ContactUsScreen = (props: Props) => {
           }
         >
           <T center size="large">
-            Badger Wallet Group
+            {t("badgerWalletGroup")}
           </T>
         </TouchableOpacity>
         <Spacer />

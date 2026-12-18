@@ -19,6 +19,8 @@ import { currencySelector } from "../data/prices/selectors";
 
 import { T, Spacer } from "../atoms";
 import { FullState } from "../data/store";
+import { getLanguageOption } from "../_locales";
+import useTranslation from "../hooks/useTranslation";
 
 // import packageJson from "../package.json";
 
@@ -112,6 +114,9 @@ type PropsFromRedux = ConnectedProps<typeof connector>;
 type Props = PropsFromParent & PropsFromRedux;
 
 const MenuScreen = ({ navigation, seedViewed, fiatCurrency }: Props) => {
+  const { t, language } = useTranslation("MenuScreen");
+  const activeLanguageLabel = getLanguageOption(language).nativeName;
+
   return (
     <SafeAreaView>
       <StyledScrollView
@@ -120,54 +125,61 @@ const MenuScreen = ({ navigation, seedViewed, fiatCurrency }: Props) => {
         }}
       >
         <OptionsRow
-          text="View Seed Phrase"
+          text={t("viewSeedPhrase")}
           pressFn={() => {
             navigation.navigate("ViewSeedPhrase");
           }}
           hasNotification={!seedViewed}
         />
         <OptionsRow
-          text="Currency"
+          text={t("currency")}
           pressFn={() => {
             navigation.navigate("SelectCurrencyScreen");
           }}
           label={`${currencySymbolMap[fiatCurrency]} ${fiatCurrency}`}
         />
         <OptionsRow
-          text="Frequently Asked Questions - FAQ"
+          text={t("language")}
+          pressFn={() => {
+            navigation.navigate("SelectLanguagesScreen");
+          }}
+          label={activeLanguageLabel}
+        />
+        <OptionsRow
+          text={t("faq")}
           pressFn={() => {
             navigation.navigate("FAQScreen");
           }}
         />
         <OptionsRow
-          text="Paper Wallet Sweep"
+          text={t("paperWalletSweep")}
           pressFn={() => {
             navigation.navigate("SweepScreen");
           }}
         />
         <OptionsRow
-          text="Terms of Use"
+          text={t("termsOfUse")}
           muted
           pressFn={() => {
             navigation.navigate("ViewTermsOfUse");
           }}
         />
         {/* <OptionsRow
-          text="Privacy Policy"
+          text={t("privacyPolicy")}
           muted
           pressFn={() => {
             navigation.navigate("ViewPrivacyPolicy");
           }}
         /> */}
         <OptionsRow
-          text="Contact Us"
+          text={t("contactUs")}
           muted
           pressFn={() => {
             navigation.navigate("ContactUsScreen");
           }}
         />
         <OptionsRow
-          text="Logout"
+          text={t("logout")}
           pressFn={() => {
             navigation.navigate("LogoutScreen");
           }}

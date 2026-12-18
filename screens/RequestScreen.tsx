@@ -33,6 +33,7 @@ import { getTokenImage } from "../utils/token-utils";
 import { formatAmountInput, formatFiatAmount } from "../utils/balance-utils";
 import { currencyDecimalMap } from "../utils/currency-utils";
 import { FullState } from "../data/store";
+import useTranslation from "../hooks/useTranslation";
 
 const TitleRow = styled(View)`
   flex-direction: row;
@@ -154,6 +155,7 @@ const RequestSetupScreen = ({
   fiatCurrency,
   spotPrices
 }: Props) => {
+  const { t } = useTranslation("RequestScreen");
   const { symbol, tokenId } = route.params || {
     symbol: null,
     tokenId: null
@@ -281,7 +283,7 @@ const RequestSetupScreen = ({
         )}
         <Spacer />
         <AmountRow>
-          <T>Amount:</T>
+          <T>{t("amount")}:</T>
           <View>
             <T size="small" monospace right>
               {requestAmountCryptoFormatted || "0"} {symbol}
@@ -339,7 +341,7 @@ const RequestSetupScreen = ({
         </T>
         <Spacer />
         <T center size="small">
-          Requesting
+          {t("requesting")}
         </T>
         <Spacer tiny />
         <H2 center monospace>
@@ -360,7 +362,7 @@ const RequestSetupScreen = ({
           onPress={() => {
             if (isShowing) {
               Clipboard.setString(requestUri);
-              setCopiedMessage("Copied to clipboard");
+              setCopiedMessage(t("copiedToClipboard"));
             }
           }}
         >
@@ -374,7 +376,7 @@ const RequestSetupScreen = ({
             {!isShowing && (
               <QROverlay>
                 <T type="accent" center>
-                  Amount Required
+                  {t("amountRequired")}
                 </T>
               </QROverlay>
             )}
